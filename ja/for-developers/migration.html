@@ -123,12 +123,22 @@
                 各要素はアップロード可能なファイルの拡張子を示します。同様な指定をIM_Entry関数の3つ目の引数の配列にも、
                 'upload-allowed-extensions'キーで指定できます。指定がない場合は以下の例外を除いてアップロード可能です。
                 以下の拡張子のファイルはアップロードできなくなりました。</p>
-            <p>'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'pht', 'phps', 'phar', 'inc',
-                'cgi', 'pl', 'py', 'rb', 'sh', 'asp', 'aspx', 'jsp', 'shtml', 'htaccess', 'htpasswd'</p>
+            <p style="padding-left: 20px;">php, php3, php4, php5, php7, php8, phtml, pht, phps, phar, inc,
+                cgi, pl, py, rb, sh, asp, aspx, jsp, shtml, htaccess, htpasswd</p>
+            <p>以下の文字列がファイル名に含まれている場合は、許可しない拡張子として扱われます。これは、Apacheの多重拡張子の扱いによってはPHPとして実行される可能性があるからです。</p>
+            <p style="padding-left: 20px;">php[0-9]? phtml phar pht</p>
             <p>params.phpファイルに$mediaClassAllowed変数を記述できるようにしました。この変数には配列を指定でき、
                 各要素はclass::/プロトコルで指定するクラス名を示します。INTER-Mediatorの内部クラスでCSV等でのエクスポートを
                 行う「INTERMediator\DB\Export」については、この変数での指定にかかわらず利用できます。同様にIM_Entry関数の3つ目の引数で指定する配列で
                 'media-class-allowed'キーで指定する配列でも許可するクラス名を指定できます。</p>
+            <p>$mediaURLAllowedHosts: hosts allowed for http(s):// media URLs. (The 'media-url-allowed-hosts' key in options)</p>
+            <h2>その他</h2>
+            <p>アドバイス定義クラスのためのインタフェース（例えば、BeforeCreateインタフェースなど）のメソッドでは、
+                全ての引数と返り値に型を定義しました。自分で作っているクラスでもインタフェース通りにメソッドを定義しないといけない場合もあります。
+                特にAfterRead_WithNavigation インターフェースでは、 countQueryResult(): int と getTotalCount(): int の返り値に型付与されています。</p>
+            <p>メディア拡張クラス（URLのmedia=キーで、class::/プロトコルで指定するクラス名）では、ProtocolProcessing (DB/Supportに定義)
+                インタフェースのインプリメントが必要になりました。</p>
+            <p>パスキー認証で使っているライブラリのwebauthn-libが更新され、PublicKeyCredentialSourceクラスがCredentialRecordクラスに変更されました。</p>
         </section>
         <section>
             <h1>Ver.15での変更</h1>
