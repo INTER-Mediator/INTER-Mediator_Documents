@@ -132,6 +132,10 @@
                 行う「INTERMediator\DB\Export」については、この変数での指定にかかわらず利用できます。同様にIM_Entry関数の3つ目の引数で指定する配列で
                 'media-class-allowed'キーで指定する配列でも許可するクラス名を指定できます。</p>
             <p>$mediaURLAllowedHosts: hosts allowed for http(s):// media URLs. (The 'media-url-allowed-hosts' key in options)</p>
+            <p>
+                SimpleSAMLphpの設定ファイルであるconfig.phpにあるtrusted.url.domainsキーの配列に、アプリケーションのURLのドメイン名を設定する必要があります。
+                SimpleSAMLphpのVer.2.4.10〜2.4.17の間にそのような設定が必要になった模様です。
+            </p>
             <h2>その他</h2>
             <p>アドバイス定義クラスのためのインタフェース（例えば、BeforeCreateインタフェースなど）のメソッドでは、
                 全ての引数と返り値に型を定義しました。自分で作っているクラスでもインタフェース通りにメソッドを定義しないといけない場合もあります。
